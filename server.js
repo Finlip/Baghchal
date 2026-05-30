@@ -1,7 +1,17 @@
 const http = require('http');
 const WebSocket = require('ws');
 
-const server = http.createServer();
+const server = http.createServer((req, res) => {
+  // Health check endpoint – keeps Render happy
+  if (req.url === '/' || req.url === '/health') {
+    res.writeHead(200, { 'Content-Type': 'text/plain' });
+    res.end('OK');
+  } else {
+    res.writeHead(404);
+    res.end();
+  }
+});
+
 const wss = new WebSocket.Server({ server });
 
 const rooms = {};
